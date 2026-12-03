@@ -60,7 +60,7 @@ namespace labTumakov
             BankAccount? account = factory.GetAccount(accountNumber);
 
             if (account != null)
-                account.PrintInformation();
+               Console.WriteLine(account.ToString());
 
             Console.WriteLine();
             Console.ReadKey();
@@ -82,7 +82,7 @@ namespace labTumakov
             Building? building = Creator.GetBuild(firstBuilding);
             if (building != null)
             {
-                building.PrintInformation();
+                Console.WriteLine(building.ToString());
                 Console.WriteLine($"Высота этажа: {building.GetFloorHeight()}");
                 Console.WriteLine($"Квартир на этаже: {building.GetApartmentsPerFloor()}");
                 Console.WriteLine($"Квартир в подъезде: {building.GetApartmentsPerEntrance()}");
@@ -112,8 +112,9 @@ namespace labTumakov
             Building? building = Creator.GetBuild(buildingNumber);
 
             if (building != null)
-                building.PrintInformation();
+                Console.WriteLine(building.ToString());
             Console.WriteLine();
+            Console.ReadKey();
         }
 
         #endregion
@@ -139,12 +140,13 @@ namespace labTumakov
                 return;
             }
 
-            firstAccount.PrintInformation();
-            secondAccount.PrintInformation();
-            thirdAccount.PrintInformation();
+            Console.WriteLine(firstAccount.ToString());
+            Console.WriteLine(secondAccount.ToString());
+            Console.WriteLine(thirdAccount.ToString());
             Console.WriteLine($"Первый и второй счета равны: {firstAccount == secondAccount}");
             Console.WriteLine($"Первый и третий счета равны: {firstAccount.Equals(thirdAccount)}");
             Console.WriteLine();
+            Console.ReadKey();
         }
 
         #endregion
@@ -179,6 +181,7 @@ namespace labTumakov
             Console.WriteLine($"Преобразование дроби в float: {floatNumber}");
             Console.WriteLine($"Преобразование дроби в int: {integerNumber}");
             Console.WriteLine();
+            Console.ReadKey();
         }
 
         #endregion
@@ -198,6 +201,7 @@ namespace labTumakov
             Console.WriteLine($"Произведение: {firstNumber * secondNumber}");
             Console.WriteLine($"Числа равны: {firstNumber == secondNumber}");
             Console.WriteLine();
+            Console.ReadKey();
         }
 
         #endregion
@@ -213,32 +217,20 @@ namespace labTumakov
             Console.WriteLine("Сортировка по названию:");
             BookComparison comparison = BookCollection.CompareByTitle;
             collection.Sort(comparison);
-            PrintBooks(collection);
+            BookCollection.PrintBooks(collection);
 
             Console.WriteLine("Сортировка по автору:");
             comparison = BookCollection.CompareByAuthor;
             collection.Sort(comparison);
-            PrintBooks(collection);
+            BookCollection.PrintBooks(collection);
 
 
             Console.WriteLine("Сортировка по издательству:");
             comparison = BookCollection.CompareByPublisher;
             collection.Sort(comparison);
-            PrintBooks(collection);
+            BookCollection.PrintBooks(collection);
             Console.WriteLine();
-        }
-
-        #endregion
-
-        #region Вывод книг
-
-        /// <summary>
-        /// Выводит все книги коллекции
-        /// </summary>
-        static void PrintBooks(BookCollection collection)
-        {
-            foreach (Book book in collection.Books)
-                Console.WriteLine(book.ToString());
+            Console.ReadKey();
         }
 
         #endregion

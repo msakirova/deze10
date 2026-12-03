@@ -91,9 +91,9 @@
         /// <summary>
         /// Возвращает информацию о здании
         /// </summary>
-        public void PrintInformation()
+        public override string ToString()
         {
-            Console.WriteLine($"Номер: {_buildingNumber}\n Высота: {_height}\n Этажей: {_floors}\n Квартир: {_apartments}\n Подъездов: {_entrances}");
+            return $"Номер: {_buildingNumber}\n Высота: {_height}\n Этажей: {_floors}\n Квартир: {_apartments}\n Подъездов: {_entrances}";
         }
 
         #endregion

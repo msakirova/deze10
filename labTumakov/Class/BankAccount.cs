@@ -102,9 +102,9 @@ namespace labTumakov.Class
         /// <summary>
         /// Выводит информацию о счете
         /// </summary>
-        public void PrintInformation()
+        public override string ToString()
         {
-            Console.WriteLine($"Тип счета: {_accountType}\n Номер счета: {_accountNumber}\n Баланс: {_balance}");
+            return $"Тип счета: {_accountType}\n Номер счета: {_accountNumber}\n Баланс: {_balance}";
         }
 
         /// <summary>

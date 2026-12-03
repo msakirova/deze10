@@ -64,6 +64,16 @@
             return string.Compare(first.Publisher, second.Publisher, StringComparison.OrdinalIgnoreCase);
         }
 
+
+        /// <summary>
+        /// Выводит все книги коллекции
+        /// </summary>
+        public static void PrintBooks(BookCollection collection)
+        {
+            foreach (Book book in collection.Books)
+                Console.WriteLine(book.ToString());
+        }
+
         #endregion
     }
 }

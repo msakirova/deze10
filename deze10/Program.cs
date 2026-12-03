@@ -20,6 +20,8 @@ namespace deze10
             string historyPath = Path.Combine(filesDirectory, "Events.txt");
 
             StudentManager manager = new StudentManager();
+            manager.ParticipantsSelected += StudentManager.ShowParticipantsSelected;
+
             if (!manager.LoadStudents(studentsPath))
             {
                 Console.WriteLine("Не удалось загрузить студентов");
@@ -71,6 +73,7 @@ namespace deze10
             manager.SaveEvent(eventInfo, historyPath);
             Console.WriteLine("Результаты мероприятия записаны в Events.txt.");
             Console.WriteLine();
+
         }
 
         #endregion
@@ -80,12 +83,14 @@ namespace deze10
         {
             Console.WriteLine("Задача 2");
 
-            List<Person> people = new List<Person> { new Person("Анна", new List<Hobby> { new Hobby("музыка", "Обязательно послушаю новый альбом!")}), new Person("Иван", new List<Hobby> { new Hobby("футбол", "Нужно посмотреть матч!") }), new Person("Мария", new List<Hobby> { new Hobby("кино", "С удовольствием схожу на премьеру!") }),  new Person("Дмитрий", new List<Hobby> { new Hobby("программирование", "Интересно попробовать новые технологии!") }) };
-
+            List<Person> people = new List<Person> { new Person("Анна", new List<Hobby> { new Hobby("музыка", "Обязательно послушаю новый альбом!") }), new Person("Иван", new List<Hobby> { new Hobby("футбол", "Нужно посмотреть матч!") }), new Person("Мария", new List<Hobby> { new Hobby("кино", "С удовольствием схожу на премьеру!") }), new Person("Дмитрий", new List<Hobby> { new Hobby("программирование", "Интересно попробовать новые технологии!") }) };
             HobbyTracker tracker = new HobbyTracker(people);
+
+            tracker.HobbyMatched += HobbyTracker.ShowHobbyReaction;
 
             Console.Write("Введите событие: ");
             string eventName = Console.ReadLine() ?? string.Empty;
+
             if (string.IsNullOrWhiteSpace(eventName))
             {
                 Console.WriteLine("Название события не может быть пустым");
@@ -94,6 +99,7 @@ namespace deze10
             }
 
             tracker.ShowReactions(eventName.Trim());
+
             Console.WriteLine();
         }
 

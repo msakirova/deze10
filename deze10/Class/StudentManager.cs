@@ -5,6 +5,7 @@
     {
         private List<Student> _students;
         private Random _random;
+        public event ParticipantsSelectedHandler? ParticipantsSelected;
 
         #region Конструктор
         public StudentManager()
@@ -46,27 +47,28 @@
         #region Получение групп
 
         /// <summary>
-        /// Возвращает список групп без повторений
+        /// Возвращает список учебных групп без повторений
         /// </summary>
         public List<string> GetGroups()
         {
             List<string> groups = new List<string>();
+
             foreach (Student student in _students)
             {
-                if (!groups.Contains(student.Group))
-                    groups.Add(student.Group);
+                string groupName = student.Group.Split('-')[0].Trim();
+
+                if (!groups.Contains(groupName))
+                    groups.Add(groupName);
             }
 
             return groups;
         }
-
         #endregion
 
         #region Выбор участников
 
         /// <summary>
-        /// Выбирает заданное количество студентов от каждой группы.
-        /// В первую очередь выбираются те, кто не участвовал в трех последних мероприятиях.
+        /// Выбирает заданное количество студентов от каждой группы
         /// </summary>
         public List<Student> SelectParticipants(int countPerGroup, string historyPath)
         {
@@ -75,14 +77,15 @@
 
             foreach (string group in GetGroups())
             {
-                List<Student> groupStudents = _students.Where(student => student.Group == group).ToList();
+                List<Student> groupStudents = _students.Where(student => student.Group.Split('-')[0].Trim() == group).ToList();
 
                 List<Student> notRecentlySelected = new List<Student>();
                 List<Student> recentlySelected = new List<Student>();
 
                 foreach (Student student in groupStudents)
                 {
-                    bool participatedRecently = recentParticipants.Any(eventParticipants => eventParticipants.Contains(student.Name + ";" + student.Group));
+                    bool participatedRecently = recentParticipants.Any(
+                        eventParticipants => eventParticipants.Contains(student.Name + ";" + student.Group));
 
                     if (participatedRecently)
                         recentlySelected.Add(student);
@@ -95,7 +98,8 @@
 
                 foreach (Student student in notRecentlySelected)
                 {
-                    if (selectedStudents.Count(studentInList => studentInList.Group == group) >= countPerGroup)
+                    if (selectedStudents.Count(studentInList =>
+                        studentInList.Group.Split('-')[0].Trim() == group) >= countPerGroup)
                         break;
 
                     selectedStudents.Add(student);
@@ -103,12 +107,15 @@
 
                 foreach (Student student in recentlySelected)
                 {
-                    if (selectedStudents.Count(studentInList => studentInList.Group == group) >= countPerGroup)
+                    if (selectedStudents.Count(studentInList =>
+                        studentInList.Group.Split('-')[0].Trim() == group) >= countPerGroup)
                         break;
 
                     selectedStudents.Add(student);
                 }
             }
+
+            ParticipantsSelected?.Invoke(selectedStudents.Count);
 
             return selectedStudents;
         }
@@ -158,8 +165,17 @@
                 recentParticipants = recentParticipants.Skip(recentParticipants.Count - 3).ToList();
 
             return recentParticipants;
+
         }
 
+
+        /// <summary>
+        /// Выводит сообщение о количестве выбранных участников
+        /// </summary>
+        public static void ShowParticipantsSelected(int count)
+        {
+            Console.WriteLine($"Событие обработано: выбрано участников — {count}");
+        }
         #endregion
 
         #region Сохранение мероприятия
