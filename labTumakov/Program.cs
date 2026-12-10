@@ -1,6 +1,7 @@
-﻿using labTumakov.Enums;
-using labTumakov.Class;
+﻿using labTumakov.Class;
 using labTumakov.Delegates;
+using labTumakov.Enums;
+using labTumakov.Test;
 
 namespace labTumakov
 {
@@ -8,6 +9,18 @@ namespace labTumakov
     {
         static void Main(string[] args)
         {
+            BankAccountTests tests = new BankAccountTests();
+
+            bool testsPassed = TestRunner.RunTests(tests);
+
+            if (!testsPassed)
+            {
+                Console.WriteLine("Тестирование не пройдено");
+                return;
+            }
+
+            Console.WriteLine();
+
             Task11_1();
             Task11_2();
             DZ11_1();
